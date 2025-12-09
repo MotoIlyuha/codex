@@ -11,9 +11,14 @@ from telegram_bot import send_error_to_telegram
 # Загружаем переменные окружения
 load_dotenv()
 
+# Определяем пути к шаблонам и статическим файлам
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TEMPLATE_DIR = os.path.join(BASE_DIR, '..', 'frontend', 'templates')
+STATIC_DIR = os.path.join(BASE_DIR, '..', 'frontend', 'static')
+
 app = Flask(__name__, 
-            template_folder='../frontend/templates',
-            static_folder='../frontend/static')
+            template_folder=TEMPLATE_DIR,
+            static_folder=STATIC_DIR)
 CORS(app)
 
 # Конфигурация
